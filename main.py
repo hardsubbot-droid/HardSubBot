@@ -1,4 +1,3 @@
-import asyncio
 import logging
 from config import BOT_TOKEN, validate_config
 from telegram.ext import Application
@@ -25,7 +24,7 @@ async def post_shutdown(application):
     await application.bot_data["task_manager"].stop()
     await application.bot_data["assistant"].disconnect()
 
-async def run():
+def run():
     issues = validate_config()
     if issues:
         raise SystemExit("Configuration error: " + "; ".join(issues))
@@ -34,7 +33,7 @@ async def run():
     app.bot_data["task_manager"] = TaskManager(app)
     register_handlers(app)
     log.info("Starting HardSubBot with Telegram polling")
-    await app.run_polling(allowed_updates=__import__("telegram").Update.ALL_TYPES)
+    app.run_polling(allowed_updates=__import__("telegram").Update.ALL_TYPES)
 
 if __name__ == "__main__":
-    asyncio.run(run())
+    run()
