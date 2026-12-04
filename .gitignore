@@ -1,12 +1,25 @@
+# Secrets and local configuration
 .env
 *.session
 *.session-journal
+user_session*
+sessions/
+
+# Temporary and generated media
+.tmp/
+tmp/
+downloads/
+outputs/
+output/
+temp/
+logs/
+
+# Python
 __pycache__/
 *.py[cod]
-downloads/*
-output/*
-temp/*
-logs/*
-!downloads/.gitkeep
-!output/.gitkeep
-!temp/.gitkeep
+*.pyo
+.venv/
+venv/
+
+# Colab/runtime artifacts
+.ipynb_checkpoints/
